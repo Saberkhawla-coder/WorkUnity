@@ -21,11 +21,16 @@ Route::get('/', function () {
     return view('home');
 })->name('home');
 
-Route::get('/index', function () {
-    return view('CRUD/index');
-})->name('index');
 
+Route::resource('/employee', EmployesController::class);
 
 Route::get('/add', function () {
     return view('CRUD/add');
 })->name('add');
+
+Route::get('/show', function () {
+    return view('CRUD/show');
+})->name('show');
+Route::get('/edit', function () {
+    return view('CRUD/edit');
+})->name('edit');
